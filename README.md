@@ -27,8 +27,7 @@ Robot supportati:
 ```
 
 ## Avvio
-
-1. Scarica lo zip completo dalla pagina **Releases** (contiene già `uv` per ogni sistema), oppure clona il repository.
+1. Scarica lo zip del tuo sistema qui sotto (**RoboArm_Studio_Windows.zip**, **RoboArm_Studio_Mac.zip** o **RoboArm_Studio_Linux.zip**) ed estrailo in una cartella.
 2. Estrai tutto e fai doppio clic su:
    - Windows: `Avvia_Windows.bat`
    - macOS: `Avvia_Mac.command` (la prima volta: tasto destro > Apri)
