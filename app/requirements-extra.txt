@@ -1,0 +1,2 @@
+pyvista
+opencv-python

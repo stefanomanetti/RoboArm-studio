@@ -1,0 +1,91 @@
+RoboArm Studio — pannello per bracci robotici didattici (mechArm 270, bracci PCA9685, TinkerKit Braccio, MaxArm)
+Ideazione: Stefano Manetti
+==========================================================================
+
+AVVIO (non serve installare niente prima)
+-----------------------------------------
+1. Estrai TUTTO lo zip in una cartella (es. Documenti\RoboArm_Studio).
+   Non avviarlo da dentro lo zip.
+2. Fai doppio clic sul file del tuo sistema:
+
+   Windows ............ Avvia_Windows.bat
+   macOS (M o Intel) .. Avvia_Mac.command
+                        la prima volta: tasto destro > Apri > Apri
+                        (macOS blocca i file scaricati da internet)
+   Linux .............. Avvia_Linux.sh   (oppure da terminale: bash Avvia_Linux.sh)
+
+Al primo avvio il programma prepara da solo Python 3.12 e le librerie nella
+sottocartella "ambiente". Serve internet per qualche minuto e circa 1,3 GB di
+spazio. Dal secondo avvio in poi parte subito, anche senza internet.
+Non viene installato niente fuori dalla cartella: per togliere tutto basta
+cancellarla. Se qualcosa si rovina, cancella solo "ambiente" e riavvia.
+
+COLLEGARE IL BRACCIO
+--------------------
+- Sullo schermo dell'M5: Transponder > USB UART. Alimentatore collegato.
+- Cavo USB al PC, poi scegli la porta nel pannello e premi Connetti.
+  Windows: COMx (driver CH9102/CH343 di WCH se la porta non compare).
+  macOS: /dev/cu.usbserial-... o /dev/cu.wchusbserial-... (se non compare,
+         installa il driver CH34x/CH9102 dal sito di WCH).
+  Linux: /dev/ttyUSB0 o /dev/ttyACM0. Il tuo utente deve stare nel gruppo
+         dialout:  sudo usermod -aG dialout $USER  (poi esci e rientra).
+- Senza braccio puoi provare tutto con la casella SIMULAZIONE.
+
+COSA C'E' NEL PANNELLO
+----------------------
+Giunti, Cartesiano, Utensili (pinza rossa flessibile, ventosa, punta fissa),
+Stazione (frame, oggetti, STL, nastro, sensore, generatore), I/O, PLC (Modbus TCP),
+Visione (webcam), Analisi (verifica collisioni e tempi, zona raggiungibile,
+registro, grafici, moviola, CSV, resoconto PDF), Stato (diagnostica, temperature,
+modalità docente/studente con PIN, predefinito 1234).
+Programma: MoveJ, MoveL, MoveC, etichette, salti, contatori, disegno da SVG/DXF,
+presa con la visione, pallettizzazione, codice Python generato.
+
+BRACCIO FAI-DA-TE (5 servo + pinza su PCA9685, con ESP32 o Arduino)
+-------------------------------------------------------------------
+1. Apri app/firmware/mecharm_pca9685/mecharm_pca9685.ino con l'IDE Arduino, scegli scheda e porta, carica.
+   Collegamenti e note per ogni scheda sono scritti in cima al file.
+   ESP32: puoi usarlo anche in Wi-Fi (porta tcp://indirizzo:3333 nel pannello).
+   Uno Q: serve un adattatore USB-seriale a 3,3 V sui pin 0 e 1.
+2. Nel pannello: Stato > Robot > "Braccio 5+pinza (PCA9685)" (si riapre da solo).
+3. Stato > Robot > Misure e limiti: misura col calibro tra gli assi dei servo.
+4. Prima in SIMULAZIONE, poi Connetti e Stato > Robot > Taratura servo:
+   per ogni servo trova lo 0 del modello col cursore "Prova" e premi "zero".
+   La prima volta tieni una mano sull'interruttore dell'alimentatore.
+I servo hobby non dicono dove sono: il pannello mostra la posizione comandata,
+quindi "Leggi posa", la registrazione muovendo il braccio a mano e le
+temperature non sono disponibili. Servo alimentati SEMPRE da un alimentatore
+separato 5-6 V (almeno 5 A), mai dal pin 5V della scheda, masse in comune.
+
+TINKERKIT BRACCIO (shield Braccio ufficiale)
+--------------------------------------------
+1. Apri app/firmware/roboarm_braccio/roboarm_braccio.ino con l'IDE Arduino,
+   scheda Uno (o R4/Mega) con lo shield montato, carica.
+2. Stato > Robot > "TinkerKit Braccio", controlla le misure col calibro,
+   poi Connetti e Taratura servo.
+Al primo movimento i servi si accendono piano (circa 6 secondi).
+
+HIWONDER MAXARM
+---------------
+1. Apri app/firmware/mecharm_maxarm/mecharm_maxarm.ino con l'IDE Arduino
+   (pacchetto "esp32", scheda "ESP32 Dev Module"), porta del MaxArm, carica.
+   Sostituisce il programma Hiwonder: lo rimetti quando vuoi con i loro file.
+2. Accendi l'alimentatore 12 V del MaxArm, poi nel pannello:
+   Stato > Robot > "Hiwonder MaxArm" (si riapre da solo) e Connetti.
+3. Misura in verticale la distanza tra l'asse del polso e la punta della
+   ventosa e scrivila in Stato > Robot > Misure e limiti.
+4. I limiti dei giunti sono provvisori: verificali con calma (Sblocca servi,
+   muovi a mano, Leggi posa). Il firmware non manda comunque i servo oltre
+   i limiti di sicurezza scritti in cima al file.
+Qui i servo dicono dove sono: Leggi posa, registrazione a mano, temperature e
+tensioni funzionano. La ventosa resta sempre verticale (la muovono le leve).
+
+ATTENZIONE
+----------
+- Prova sempre un programma nuovo in SIMULAZIONE, poi con "Modalità prova".
+- Se un servo supera i 55 °C il pannello avvisa, a 65 °C ferma il braccio:
+  lascialo raffreddare.
+- La verifica delle collisioni usa forme semplificate: tieni un margine.
+
+La cartella extra/ROS2 contiene i file per ROS2 Jazzy + MoveIt in Docker
+(facoltativi, non servono al pannello).

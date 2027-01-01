@@ -1,0 +1,5 @@
+pymycobot>=3.6
+pyserial
+numpy
+matplotlib
+pillow

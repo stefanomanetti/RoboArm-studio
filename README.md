@@ -1,32 +1,93 @@
-## RoboArm Studio 1.0
-
-Il primo rilascio di **RoboArm Studio**, il pannello in italiano per programmare, simulare e verificare braccia robotiche didattiche, pensato per la scuola e il laboratorio.
+# RoboArm Studio
 
 **Ideazione: Stefano Manetti**
 
-### Come si usa
-1. Scarica **RoboArm_Studio.zip** qui sotto ed estrailo in una cartella.
-2. Avvia il file del tuo sistema:
-   - Windows → `Avvia_Windows.bat`
-   - macOS (Apple Silicon e Intel) → `Avvia_Mac.command` (la prima volta: tasto destro > Apri)
-   - Linux → `Avvia_Linux.sh`
-3. Al primo avvio il programma prepara da solo Python e le librerie nella cartella (serve internet per qualche minuto). Non c'è niente da installare prima e niente finisce fuori dalla cartella.
+Pannello in italiano per programmare e simulare bracci robotici didattici, ispirato ai software industriali
+(RoboDK, RobotStudio). Funziona su Windows, Linux e macOS (Apple Silicon e Intel) senza installare nulla prima.
 
-### Braccia robotiche supportate
-- Elephant Robotics **mechArm 270 M5**
-- Arduino **TinkerKit Braccio** con lo shield ufficiale
-- Hiwonder **MaxArm**, con un firmware dedicato (lettura di posizione, temperatura e tensione dei servo)
-- Braccia **5 servo + pinza** su **PCA9685** con ESP32 o Arduino (Uno R3/R4, Mega, Nano, 101, Uno Q)
+![Stazione di esempio in simulazione](docs/immagini/stazione.png)
 
-### Cosa puoi fare
-- Programmi con **MoveJ, MoveL e MoveC**, etichette, salti, contatori, ingressi e uscite
-- **Stazione 3D**: frame di lavoro, oggetti e modelli STL, nastro, sensore e generatore di pezzi
-- **Simulazione** completa e **verifica** di collisioni, raggiungibilità e tempo di ciclo prima di muovere il braccio
-- **PLC** via Modbus TCP, **visione** con webcam, **disegno** da SVG/DXF
-- Registro, grafici, moviola, CSV e **resoconto PDF**
-- **Modalità classe** con profilo docente/studente
+Robot supportati:
 
-### Da sapere
-I firmware per TinkerKit Braccio, MaxArm e PCA9685 sono stati provati in simulazione ma non ancora su schede vere. Se trovi un problema, apri una segnalazione nella scheda *Issues*.
+| Robot | Collegamento | Legge la posizione |
+|---|---|---|
+| Elephant Robotics **mechArm 270 M5** | USB (pymycobot) | sì |
+| **Braccio 5 servo + pinza** su **PCA9685** (ESP32, Arduino Uno R3/R4, Mega, Nano, 101, Uno Q) | USB o Wi-Fi (ESP32) | no (servo hobby) |
+| Arduino **TinkerKit Braccio** (shield Braccio ufficiale) | USB | no (servo hobby) |
+| Hiwonder **MaxArm** (ESP32, servo bus) | USB o Wi-Fi | sì |
 
-Documentazione completa nella cartella `docs` del repository.
+```
+ RoboArm Studio (uguale per tutti i robot)
+ programma · stazione · verifica · simulazione · PLC · visione · disegno · registro
+                │
+        scelta del robot (Stato > Robot)
+     ┌──────────┬───────┴──────────┬─────────────────┐
+ mechArm 270   braccio PCA9685    TinkerKit Braccio  MaxArm
+ pymycobot     mecharm_pca9685    roboarm_braccio    mecharm_maxarm
+```
+
+## Avvio
+
+1. Scarica lo zip completo dalla pagina **Releases** (contiene già `uv` per ogni sistema), oppure clona il repository.
+2. Estrai tutto e fai doppio clic su:
+   - Windows: `Avvia_Windows.bat`
+   - macOS: `Avvia_Mac.command` (la prima volta: tasto destro > Apri)
+   - Linux: `Avvia_Linux.sh`
+
+Al primo avvio il programma scarica Python 3.12 e le librerie nella sottocartella `ambiente` (serve internet,
+circa 1,3 GB). Niente viene installato fuori dalla cartella. Se hai clonato il repository senza lo zip, al primo
+avvio viene scaricato anche `uv`.
+
+## Funzioni
+
+- Movimento per giunti e cartesiano, punta fissa, utensili (pinza, ventosa), vista 3D fotorealistica
+- Programmi con **MoveJ, MoveL, MoveC**, etichette, salti, contatori, attese, ingressi/uscite
+- **Stazione**: frame di lavoro (da 3 punti), oggetti, modelli STL, nastro, sensore, generatore di pezzi
+- **Verifica offline**: collisioni, raggiungibilità, fine corsa, singolarità, tempo di ciclo
+- **Simulazione** completa (pick & place con gli oggetti della stazione)
+- **PLC** via Modbus TCP (START/STOP/HOME, stato, angoli, bit di scambio)
+- **Visione** con webcam: riconoscimento colore e calibrazione a 4 punti
+- **Disegno** da SVG/DXF o testo
+- Registro, grafici, moviola, CSV, **resoconto PDF**
+- **Modalità classe**: profilo docente/studente con PIN, velocità limitata, zona di lavoro
+- Generazione di un programma Python autonomo
+
+## Documentazione
+
+- [Manuale d'uso](docs/MANUALE.md)
+- [Robot supportati: collegamenti, firmware, taratura](docs/ROBOT.md)
+- [Collegamento a un PLC (Modbus TCP)](docs/PLC_MODBUS.md)
+- [Protocollo dei firmware](docs/PROTOCOLLO_FIRMWARE.md)
+
+| Verifica del programma | Hiwonder MaxArm |
+|---|---|
+| ![Analisi](docs/immagini/analisi.png) | ![MaxArm](docs/immagini/maxarm.png) |
+
+## Firmware per le schede
+
+In `app/firmware/` (si apre con l'IDE Arduino, nessuna libreria da installare):
+
+- `mecharm_pca9685/` — bracci con servo su PCA9685: collegamenti per ogni scheda in cima al file
+- `roboarm_braccio/` — TinkerKit Braccio con lo shield ufficiale (Uno, R4, Mega)
+- `mecharm_maxarm/` — Hiwonder MaxArm: sostituisce il programma originale (ripristinabile con i file Hiwonder)
+
+Dettagli in [docs/ROBOT.md](docs/ROBOT.md).
+
+## Stato del progetto
+
+Provato in simulazione e con schede simulate. I firmware per PCA9685, TinkerKit Braccio e MaxArm non sono ancora stati
+provati su schede vere: segnala i problemi nelle Issues. I limiti dei giunti del MaxArm sono provvisori.
+
+## Autore e diritti
+
+Ideazione: **Stefano Manetti**.
+
+© 2027 Stefano Manetti. Tutti i diritti riservati. Il codice è pubblico da consultare, ma non è rilasciato con
+una licenza open source: per riusarlo, modificarlo o ridistribuirlo serve il permesso dell'autore.
+
+## Crediti
+
+- Modello 3D del mechArm 270 ricavato dai file URDF di Elephant Robotics (licenza BSD-2-Clause).
+- Misure del MaxArm dal firmware open source Hiwonder.
+- Pin e limiti del TinkerKit Braccio dalla libreria Braccio di Arduino (il firmware è scritto da zero, senza usarla).
+- Python gestito con [uv](https://github.com/astral-sh/uv) (Astral, licenza MIT/Apache-2.0).
