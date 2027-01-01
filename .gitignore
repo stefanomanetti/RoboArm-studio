@@ -1,0 +1,10 @@
+ambiente/
+__pycache__/
+*.pyc
+strumenti/windows/
+strumenti/linux/
+strumenti/mac-arm/
+strumenti/mac-intel/
+app/impostazioni_pannello.json
+app/calibrazione_vista.json
+*.zip
