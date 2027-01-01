@@ -106,9 +106,13 @@ Stessa struttura del braccio 5+pinza, ma i servi si collegano allo **shield Brac
 1. Carica `app/firmware/roboarm_braccio/roboarm_braccio.ino` con l'IDE Arduino (usa solo la libreria Servo, già presente).
    Con il vecchio shield "Arm Robot V1.6" metti `ACCENSIONE_MORBIDA` a `false` in cima al file.
 2. Stato > Robot > **TinkerKit Braccio**.
-3. **Misure e limiti**: le misure predefinite sono indicative (base 72 mm, bracci 125 + 125 mm, polso 60 mm, pinza 130 mm): controllale col calibro.
+3. **Misure e limiti**: le misure predefinite sono indicative (base 72 mm, braccio e avambraccio 125 mm ciascuno, polso 60 mm, pinza 130 mm): controllale col calibro.
 4. **Taratura servo**: i valori di partenza seguono la libreria Braccio (tutti i servi a 90° = braccio dritto in alto).
    Controlla il verso di ogni giunto con il cursore "Prova".
+
+### Modello 3D
+Per ora il Braccio è disegnato con un modello parametrico in scala. Arduino ha pubblicato i file CAD ufficiali del Braccio:
+quando saranno inseriti in `app/modelli/braccio`, il pannello userà il modello vero (vedi `modello_stl` in [PLUGIN_ROBOT.md](PLUGIN_ROBOT.md)).
 
 ### Note
 - All'accensione i servi restano spenti; al primo movimento si accendono gradualmente in circa 6 secondi, già nella posa chiesta.

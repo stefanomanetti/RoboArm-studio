@@ -1,0 +1,8 @@
+{
+  "nome": "mechArm 270 M5",
+  "tipo": "mecharm",
+  "driver": "pymycobot",
+  "cinematica": "mecharm",
+  "ordine": 1,
+  "descrizione": "Elephant Robotics mechArm 270 M5, 6 giunti, collegato via USB con pymycobot."
+}

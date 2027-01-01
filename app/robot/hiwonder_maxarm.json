@@ -1,0 +1,114 @@
+{
+  "nome": "Hiwonder MaxArm",
+  "tipo": "maxarm",
+  "driver": "firmware",
+  "cinematica": "leve_maxarm",
+  "firmware": "mecharm_maxarm",
+  "ordine": 4,
+  "descrizione": "Hiwonder MaxArm con firmware RoboArm: servo bus con lettura della posizione, ventosa.",
+  "misure": {
+    "base": 84.4,
+    "offset_spalla": 8.14,
+    "braccio": 128.4,
+    "avambraccio": 138.0,
+    "offset_polso": 16.8
+  },
+  "limiti": [
+    [
+      -90,
+      90
+    ],
+    [
+      -44,
+      44
+    ],
+    [
+      -10,
+      100
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      -180,
+      180
+    ],
+    [
+      -80,
+      80
+    ]
+  ],
+  "somma_23": [
+    -7,
+    80
+  ],
+  "servo": [
+    {
+      "canale": 1,
+      "us_min": 0,
+      "us_max": 1000,
+      "gradi": 240,
+      "zero": 120,
+      "verso": -1
+    },
+    {
+      "canale": 2,
+      "us_min": 0,
+      "us_max": 1000,
+      "gradi": 240,
+      "zero": 120,
+      "verso": -1
+    },
+    {
+      "canale": 3,
+      "us_min": 0,
+      "us_max": 1000,
+      "gradi": 240,
+      "zero": 120,
+      "verso": 1,
+      "somma": [
+        1,
+        2
+      ]
+    },
+    {
+      "canale": -1,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": -1,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": 4,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    }
+  ],
+  "pinza": {
+    "canale": -1,
+    "us_aperta": 1500,
+    "us_chiusa": 1500
+  },
+  "pompa": {
+    "pin_pompa": 21,
+    "pin_valvola": 18,
+    "attivo_basso": false
+  },
+  "tcp": 45,
+  "vel_max": 120.0,
+  "retroazione": true,
+  "frequenza": 50
+}

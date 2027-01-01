@@ -52,11 +52,11 @@ O 7 1
 ```python
 import sys
 sys.path.insert(0, "app")
-import mecharm_robot as mr
+from roboarm import robot, driver
 
-profilo = mr.profilo_predefinito("pca9685")      # oppure "maxarm"
-mr.applica_profilo(profilo)
-braccio = mr.BraccioPCA9685("COM5", profilo)    # oppure "tcp://192.168.4.1:3333"
+profilo = robot.profilo_predefinito("pca9685")   # oppure "braccio", "maxarm" o un tuo plugin
+robot.applica_profilo(profilo)
+braccio = driver.apri_robot(profilo, "COM5")     # oppure "tcp://192.168.4.1:3333"
 braccio.send_angles([0, 20, 30, 0, 40, 0], 40)
 print(braccio.get_angles())
 ```

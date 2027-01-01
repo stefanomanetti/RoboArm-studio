@@ -1,0 +1,101 @@
+{
+  "nome": "TinkerKit Braccio",
+  "tipo": "braccio",
+  "driver": "firmware",
+  "cinematica": "seriale_5assi",
+  "firmware": "roboarm_braccio",
+  "ordine": 3,
+  "descrizione": "Arduino TinkerKit Braccio con lo shield ufficiale (Uno, R4, Mega).",
+  "misure": {
+    "base": 50.0,
+    "spalla": 22.0,
+    "braccio": 125.0,
+    "avambraccio": 125.0,
+    "polso": 60.0
+  },
+  "limiti": [
+    [
+      -90,
+      90
+    ],
+    [
+      -75,
+      75
+    ],
+    [
+      -180,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      -90,
+      90
+    ],
+    [
+      -90,
+      90
+    ]
+  ],
+  "servo": [
+    {
+      "canale": 0,
+      "us_min": 544,
+      "us_max": 2400,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": 1,
+      "us_min": 544,
+      "us_max": 2400,
+      "gradi": 180,
+      "zero": 90,
+      "verso": -1
+    },
+    {
+      "canale": 2,
+      "us_min": 544,
+      "us_max": 2400,
+      "gradi": 180,
+      "zero": 180,
+      "verso": 1
+    },
+    {
+      "canale": -1,
+      "us_min": 544,
+      "us_max": 2400,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": 3,
+      "us_min": 544,
+      "us_max": 2400,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": 4,
+      "us_min": 544,
+      "us_max": 2400,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    }
+  ],
+  "pinza": {
+    "canale": 5,
+    "us_aperta": 647,
+    "us_chiusa": 1297
+  },
+  "tcp": 130,
+  "vel_max": 60.0,
+  "avvio_s": 6.0,
+  "frequenza": 50
+}

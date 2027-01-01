@@ -1,0 +1,100 @@
+{
+  "nome": "Braccio 5+pinza (PCA9685)",
+  "tipo": "pca9685",
+  "driver": "firmware",
+  "cinematica": "seriale_5assi",
+  "firmware": "mecharm_pca9685",
+  "ordine": 2,
+  "descrizione": "Braccio con 5 servo + pinza su PCA9685 (ESP32 o Arduino), USB o Wi-Fi.",
+  "misure": {
+    "base": 70.0,
+    "spalla": 30.0,
+    "braccio": 105.0,
+    "avambraccio": 98.0,
+    "polso": 30.0
+  },
+  "limiti": [
+    [
+      -90,
+      90
+    ],
+    [
+      -80,
+      80
+    ],
+    [
+      -90,
+      80
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      -90,
+      90
+    ],
+    [
+      -90,
+      90
+    ]
+  ],
+  "servo": [
+    {
+      "canale": 0,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": 1,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": 2,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": -1,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": 3,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    },
+    {
+      "canale": 4,
+      "us_min": 500,
+      "us_max": 2500,
+      "gradi": 180,
+      "zero": 90,
+      "verso": 1
+    }
+  ],
+  "pinza": {
+    "canale": 5,
+    "us_aperta": 1000,
+    "us_chiusa": 1900
+  },
+  "tcp": 90,
+  "vel_max": 90.0,
+  "frequenza": 50
+}

@@ -3,6 +3,7 @@
 # dentro "ambiente", poi avvia il pannello. Niente viene installato fuori dalla cartella.
 set -u
 SISTEMA="$1"
+RIPARA=""
 BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$BASE"
 UV="$BASE/strumenti/$SISTEMA/uv"
@@ -35,14 +36,21 @@ fi
 if [ ! -x "$PY" ]; then
   echo "============================================================"
   echo " Primo avvio: preparo l'ambiente nella cartella 'ambiente'."
-  echo " Serve internet per qualche minuto (circa 400 MB). Solo la prima volta."
+  echo " Serve internet per qualche minuto (circa 1,3 GB). Solo la prima volta."
   echo "============================================================"
   "$UV" venv "$AMB/venv" --python 3.12 --quiet || { echo "Installazione di Python non riuscita."; pausa; exit 1; }
 fi
 
+# controllo vero: le librerie principali si caricano? (se una manca o e' rotta, si reinstalla)
+if [ -f "$AMB/installato.txt" ] && ! "$PY" -c "import pymycobot, serial, numpy, matplotlib, PIL" >/dev/null 2>&1; then
+  echo "Alcune librerie mancano o sono danneggiate: le reinstallo."
+  rm -f "$AMB/installato.txt"
+  RIPARA="--reinstall"
+fi
+
 if ! cmp -s app/requirements.txt "$AMB/installato.txt"; then
   echo "Installo le librerie del pannello..."
-  "$UV" pip install --python "$PY" -r app/requirements.txt || { echo "Installazione non riuscita: controlla internet."; pausa; exit 1; }
+  "$UV" pip install --python "$PY" ${RIPARA:-} -r app/requirements.txt || { echo "Installazione non riuscita: controlla internet."; pausa; exit 1; }
   echo "Installo vista 3D fotorealistica e visione (facoltative)..."
   "$UV" pip install --python "$PY" -r app/requirements-extra.txt || echo "  [avviso] facoltative non installate: il pannello funziona lo stesso."
   cp app/requirements.txt "$AMB/installato.txt"
@@ -55,7 +63,7 @@ if [ "$SISTEMA" = "linux" ] && ! id -nG | grep -qwE "dialout|uucp"; then
 fi
 
 echo "Avvio RoboArm Studio..."
-"$PY" app/pannello_mecharm.py
+"$PY" app/roboarm_studio.py
 CODICE=$?
 if [ $CODICE -ne 0 ]; then echo "Il programma si è chiuso con un errore (vedi sopra)."; pausa; fi
 exit $CODICE

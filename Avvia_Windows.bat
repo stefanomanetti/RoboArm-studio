@@ -13,6 +13,7 @@ set "UV_NO_CONFIG=1"
 set "UV_LINK_MODE=copy"
 set "PYTHONUTF8=1"
 set "PY=%AMB%\venv\Scripts\python.exe"
+set "RIPARA="
 
 if not exist "%UV%" (
   echo Scarico uv ^(gestore di Python^) in strumenti\windows ...
@@ -26,15 +27,24 @@ if not exist "%UV%" (
 if not exist "%PY%" (
   echo ============================================================
   echo  Primo avvio: preparo l'ambiente nella cartella "ambiente".
-  echo  Serve internet per qualche minuto ^(circa 400 MB^). Solo la prima volta.
+  echo  Serve internet per qualche minuto ^(circa 1,3 GB^). Solo la prima volta.
   echo ============================================================
   "%UV%" venv "%AMB%\venv" --python 3.12 --quiet || goto errore
 )
 
+rem controllo vero: le librerie principali si caricano? (se una manca o e' rotta, si reinstalla)
+if exist "%AMB%\installato.txt" (
+  "%PY%" -c "import pymycobot, serial, numpy, matplotlib, PIL" >nul 2>&1
+  if errorlevel 1 (
+    echo Alcune librerie mancano o sono danneggiate: le reinstallo.
+    del "%AMB%\installato.txt"
+    set "RIPARA=--reinstall"
+  )
+)
 fc /b "app\requirements.txt" "%AMB%\installato.txt" >nul 2>&1
 if errorlevel 1 (
   echo Installo le librerie del pannello...
-  "%UV%" pip install --python "%PY%" -r "app\requirements.txt" || goto errore
+  "%UV%" pip install --python "%PY%" %RIPARA% -r "app\requirements.txt" || goto errore
   echo Installo vista 3D fotorealistica e visione ^(facoltative^)...
   "%UV%" pip install --python "%PY%" -r "app\requirements-extra.txt" || echo   [avviso] facoltative non installate: il pannello funziona lo stesso.
   copy /y "app\requirements.txt" "%AMB%\installato.txt" >nul
@@ -42,7 +52,7 @@ if errorlevel 1 (
 )
 
 echo Avvio RoboArm Studio...
-"%PY%" "app\pannello_mecharm.py"
+"%PY%" "app\roboarm_studio.py"
 if errorlevel 1 (
   echo.
   echo Il programma si e' chiuso con un errore ^(vedi sopra^).

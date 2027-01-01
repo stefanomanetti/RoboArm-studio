@@ -43,7 +43,8 @@ Ideazione: Stefano Manetti
 - Se qualcosa si rovina, cancella solo la sottocartella `ambiente` e riavvia.
 - Linux: per la porta USB l'utente deve stare nel gruppo `dialout` (`sudo usermod -aG dialout $USER`, poi esci e rientra).
 
-Il robot si sceglie in **Stato > Robot**: il pannello si riapre configurato per quel braccio (vedi [ROBOT.md](ROBOT.md)).
+Il robot si sceglie in **Stato > Robot**: la finestra si riapre subito con il modello 3D, i giunti, gli utensili e
+l'area di lavoro di quel braccio (vedi [ROBOT.md](ROBOT.md)).
 
 ## 2. La finestra
 
@@ -70,6 +71,18 @@ Colori: bianco = braccio (verde chiaro in simulazione), arancione trasparente = 
 blu = punti del programma, viola = percorso verificato e disegni, rosso = parte del braccio che tocca qualcosa.
 
 **STOP**: pulsante rosso o **barra spaziatrice**, sempre attivo.
+
+**Partenze e arrivi graduali** (spunta in alto, attiva di serie): ogni movimento parte e si ferma dolcemente, senza
+accelerazioni brusche. Vale per Invia posa, Home, MoveJ, MoveL e MoveC, su tutti i robot e in simulazione.
+La velocità massima resta quella scelta; il movimento dura circa il doppio. La verifica ne tiene conto nel tempo di ciclo.
+
+**Modelli 3D**: il mechArm ha il modello vero; gli altri robot sono disegnati dalle loro misure, in scala reale, con
+staffe, servo, basi e colori come nelle foto. Se correggi le misure in Stato > Robot > *Misure e limiti*, il modello 3D
+e l'area di lavoro si ricostruiscono.
+
+**Area di lavoro in scala**: il pavimento della vista 3D è una griglia in centimetri (linee ogni 5 cm, più marcate ogni 10),
+con le quote lungo gli assi X e Y, un righello verticale e il cerchio della **portata massima**. Tutto viene calcolato dalle
+misure del robot scelto e dall'utensile montato: se cambi robot o correggi le misure in "Misure e limiti", l'area si adatta.
 
 ## 3. Muovere il braccio
 
@@ -99,6 +112,8 @@ Ogni passo del programma può comandare l'utensile all'arrivo: apri, chiudi, val
 
 | Istruzione | Cosa fa |
 |---|---|
+| **📍 Memorizza posizione attuale** | un solo tasto: aggiunge un punto con la posizione in cui si trova il braccio (reale o simulato), come MoveJ o MoveL a scelta |
+| **✎ Aggiorna punto selezionato** | sostituisce la posizione del passo selezionato con quella attuale (come il "ModPos" dei robot industriali) |
 | **MoveJ** | va alla posa muovendo tutti i giunti insieme (il percorso della punta non è una retta) |
 | **MoveL** | la punta va in **linea retta**; il punto è salvato in un frame (Mondo, Tavolo, ...) |
 | **MoveC** | arco: premi MoveC sul punto di passaggio, poi di nuovo sul punto finale |
@@ -209,7 +224,7 @@ Stato > Classe
 
 ## 13. Codice Python generato
 
-"Mostra codice Python" crea un programma autonomo equivalente (pymycobot per il mechArm, `mecharm_robot` per gli altri bracci).
+"Mostra codice Python" crea un programma autonomo equivalente (pymycobot per il mechArm, il driver `roboarm.driver` per le altre braccia).
 Va messo nella cartella `app` e si avvia con il Python di `ambiente`.
 
 ## 14. Sicurezza
@@ -218,7 +233,7 @@ Va messo nella cartella `app` e si avvia con il Python di `ambiente`.
 - Tieni il braccio lontano da persone e oggetti fragili; la barra spaziatrice ferma tutto.
 - La verifica usa forme semplificate: non sostituisce l'attenzione.
 - mechArm: avviso a 55 °C, stop a 65 °C su un servo. MaxArm: temperatura e tensione lette dai servo bus.
-- Bracci con PCA9685: servi alimentati SEMPRE da un alimentatore separato, mai dal 5 V della scheda.
+- Braccia con PCA9685: servi alimentati SEMPRE da un alimentatore separato, mai dal 5 V della scheda.
 
 ## 15. Problemi frequenti
 

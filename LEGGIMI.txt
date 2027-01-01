@@ -1,4 +1,4 @@
-RoboArm Studio — pannello per bracci robotici didattici (mechArm 270, bracci PCA9685, TinkerKit Braccio, MaxArm)
+RoboArm Studio 1.3 — l'ambiente di sviluppo robotico accessibile
 Ideazione: Stefano Manetti
 ==========================================================================
 
